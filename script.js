@@ -11,7 +11,7 @@ if (typeof supabase !== 'undefined') {
 // ===== КОНФИГУРАЦИЯ WEB3FORMS =====
 const WEB3FORMS_ACCESS_KEY = '5bf877a6-b45f-4f6c-8640-2466a0c30a76';
 
-// ===== ГЛОБАЛЬНАЯ ФУНКЦИЯ ДЛЯ ЗАГРУЗКИ ОТЗЫВОВ =====
+// ===== ФУНКЦИЯ ДЛЯ ЗАГРУЗКИ ОТЗЫВОВ =====
 async function loadDynamicFeedbacks() {
     const reviewsGrid = document.querySelector(".reviews-grid");
     if (!reviewsGrid) {
@@ -35,10 +35,9 @@ async function loadDynamicFeedbacks() {
             return;
         }
         
-        // Очищаем сетку
         reviewsGrid.innerHTML = '';
         
-        // Создаем карточки отзывов
+
         feedbacks.forEach((item, index) => {
             const stars = '★'.repeat(item.rating || 5) + '☆'.repeat(5 - (item.rating || 5));
             const card = document.createElement('div');
@@ -56,8 +55,7 @@ async function loadDynamicFeedbacks() {
                 </div>
             `;
             reviewsGrid.appendChild(card);
-            
-            // Анимируем появление
+
             setTimeout(() => {
                 card.style.opacity = '1';
                 card.style.transform = 'translateY(0)';
@@ -77,16 +75,6 @@ async function loadDynamicFeedbacks() {
     }
 }
 
-// Функция для защиты от XSS
-function escapeHtml(str) {
-    if (!str) return '';
-    return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
 
 // ===== ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ =====
 document.addEventListener("DOMContentLoaded", () => {
